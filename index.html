@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sustainable Futures | Consumer Adoption Project</title>
+    <!-- Bootstrap 5 + Icons + Google Fonts + jQuery -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js CDN for cool data visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f4fbf7;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* custom animations */
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #2c6e49 !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #d9f0e3 0%, #b8dfc6 100%);
+            padding: 80px 0;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-weight: 800;
+            font-size: 3rem;
+            color: #1c3e2d;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 28px;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: none;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-weight: 700;
+            border-left: 6px solid #2c6e49;
+            padding-left: 18px;
+            margin-bottom: 2rem;
+            color: #1a3b2e;
+        }
+
+        .barrier-badge {
+            background: #fff1e5;
+            color: #b45309;
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-leaf {
+            background: #2c6e49;
+            color: white;
+            border-radius: 40px;
+            padding: 10px 28px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-leaf:hover {
+            background: #1f5538;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .footer {
+            background: #0e2a1f;
+            color: #ccddcf;
+            border-top-left-radius: 35px;
+            border-top-right-radius: 35px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 30px;
+            padding: 1rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-card {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            border-radius: 36px;
+        }
+
+        .progress-custom {
+            height: 12px;
+            border-radius: 20px;
+            background-color: #e2f0e9;
+        }
+
+        .progress-bar-custom {
+            background-color: #2c6e49;
+            border-radius: 20px;
+        }
+
+        .counter-number {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #2c6e49;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-2">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#"><i class="fas fa-leaf me-2 text-success"></i>EcoAdopt</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#insights">Insights</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#barriers">Barriers</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#data">Data</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#recommendations">Recommendations</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#survey">Survey</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7 fade-up">
+                    <span class="badge bg-white text-success rounded-pill px-3 py-2 mb-3 shadow-sm"><i
+                            class="fas fa-chart-line me-1"></i> MBA Research 2025-26</span>
+                    <h1 class="hero-title">Breaking Barriers to <span class="text-success">Sustainable Product</span>
+                        Adoption</h1>
+                    <p class="lead text-dark-emphasis mt-3">Analyzing consumer awareness, trust & purchase intentions in
+                        India — a study of 100+ respondents across urban, rural, students & professionals.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="#data" class="btn btn-leaf"><i class="fas fa-chart-simple me-2"></i>Explore
+                            Findings</a>
+                        <a href="#survey" class="btn btn-outline-dark rounded-pill px-4"><i
+                                class="fas fa-poll me-2"></i>Take Survey</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center fade-up" style="animation-delay: 0.2s;">
+                    <div class="bg-white p-3 rounded-5 shadow-lg d-inline-block">
+                        <i class="fas fa-recycle fa-4x text-success"></i>
+                        <h5 class="mt-3 fw-bold">"78% aware, but only 20% buy frequently"</h5>
+                        <p class="mb-0 text-secondary">Awareness vs adoption gap</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key stats summary -->
+    <div class="container mt-5 pt-2">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="stat-card text-center p-3 h-100">
+                    <i class="fas fa-users fa-2x text-success"></i>
+                    <div class="counter-number mt-2" data-count="100">100</div>
+                    <p class="fw-semibold">Total Respondents</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card text-center p-3 h-100">
+                    <i class="fas fa-percent fa-2x text-success"></i>
+                    <div class="counter-number mt-2" data-count="78">78%</div>
+                    <p class="fw-semibold">Awareness Level</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card text-center p-3 h-100">
+                    <i class="fas fa-hand-holding-usd fa-2x text-success"></i>
+                    <div class="counter-number mt-2" data-count="35">35%</div>
+                    <p class="fw-semibold">Top Barrier: Price</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card text-center p-3 h-100">
+                    <i class="fab fa-instagram fa-2x text-success"></i>
+                    <div class="counter-number mt-2" data-count="72">72%</div>
+                    <p class="fw-semibold">Influenced by Social Media</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Insights / Key Findings -->
+    <section id="insights" class="container my-5 pt-4">
+        <h2 class="section-title">Key Research Insights</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                    <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                    <h4 class="mt-2 fw-bold">Awareness vs. Action Gap</h4>
+                    <p>78% of consumers know about sustainable products, yet only 20% purchase them frequently.
+                        Occasional buyers dominate (45%), indicating inconsistency.</p>
+                    <div class="progress progress-custom mt-3">
+                        <div class="progress-bar progress-bar-custom" style="width:78%">78% Awareness</div>
+                    </div>
+                    <div class="progress progress-custom mt-2">
+                        <div class="progress-bar progress-bar-custom bg-secondary" style="width:20%">20% Frequent
+                            Purchase</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                    <i class="fas fa-chart-line fa-2x text-info"></i>
+                    <h4 class="mt-2 fw-bold">Trust Deficit & Greenwashing</h4>
+                    <p>45% do NOT trust green claims, and 52% are unaware of greenwashing. Transparency remains
+                        critical.</p>
+                    <div class="d-flex justify-content-between mt-3"><span>Trust sustainable
+                            claims:</span><strong>55%</strong></div>
+                    <div class="progress progress-custom">
+                        <div class="progress-bar progress-bar-custom" style="width:55%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2"><span>Aware of
+                            greenwashing:</span><strong>48%</strong></div>
+                    <div class="progress progress-custom">
+                        <div class="progress-bar bg-warning" style="width:48%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barriers Section (Graphical) -->
+    <section id="barriers" class="bg-light py-5 my-4" style="background: #eef6f2;">
+        <div class="container">
+            <h2 class="section-title">Major Barriers to Adoption</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-7 mb-4">
+                    <canvas id="barriersChart" width="400" height="300" style="max-height: 320px; width:100%"></canvas>
+                </div>
+                <div class="col-lg-5">
+                    <div class="p-4 bg-white rounded-4 shadow">
+                        <h4><i class="fas fa-exclamation-triangle text-danger"></i> Top 4 Obstacles</h4>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-3"><i class="fas fa-dollar-sign text-success me-2"></i> <strong>High Price
+                                    (35%)</strong> – Biggest friction point</li>
+                            <li class="mb-3"><i class="fas fa-map-marker-alt text-success me-2"></i> <strong>Limited
+                                    Availability (25%)</strong> – Rural gaps acute</li>
+                            <li class="mb-3"><i class="fas fa-brain text-success me-2"></i> <strong>Lack of Awareness
+                                    (20%)</strong> – persists in rural zones</li>
+                            <li class="mb-3"><i class="fas fa-handshake-slash text-success me-2"></i> <strong>Lack of
+                                    Trust (20%)</strong> – due to greenwashing</li>
+                        </ul>
+                        <div class="alert alert-success mt-2"><i class="fas fa-chart-simple"></i> 58% users say
+                            sustainable products are NOT easily available nearby.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Analysis & Charts (interactive) -->
+    <section id="data" class="container py-5">
+        <h2 class="section-title">Data Analysis Dashboard</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h5 class="fw-bold text-center"><i class="fas fa-chart-pie"></i> Awareness Level</h5>
+                    <canvas id="awarenessPie" style="height:240px; width:100%"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h5 class="fw-bold text-center"><i class="fas fa-chart-simple"></i> Factors Influencing Purchase
+                    </h5>
+                    <canvas id="factorsBar" style="height:240px; width:100%"></canvas>
+                </div>
+            </div>
+            <div class="col-md-12 mt-4">
+                <div class="chart-container">
+                    <h5 class="fw-bold text-center">Consumer Group Comparison: Purchase Intention & Major Barrier</h5>
+                    <canvas id="groupChart" style="height:280px; width:100%"></canvas>
+                    <p class="text-muted text-center small mt-2">Urban & professionals show high intention; students &
+                        rural face price/availability barriers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- extra findings + recommendations -->
+    <section id="recommendations" class="py-5 bg-white">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-md-6">
+                    <h2 class="section-title">Key Findings Snapshot</h2>
+                    <div class="accordion" id="findingsAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseOne">🌿 Price is #1
+                                    Barrier</button></h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show"
+                                data-bs-parent="#findingsAccordion">
+                                <div class="accordion-body">40% consumers rank price as top decision factor. Students &
+                                    middle-income groups avoid premium sustainable goods despite willingness.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseTwo">📱 Social Media
+                                    Dominance</button></h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse"
+                                data-bs-parent="#findingsAccordion">
+                                <div class="accordion-body">72% influenced by social platforms (Instagram, YouTube). Top
+                                    source: 40% awareness through social media.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseThree">🏞️ Rural vs Urban
+                                    Divide</button></h2>
+                            <div id="collapseThree" class="accordion-collapse collapse"
+                                data-bs-parent="#findingsAccordion">
+                                <div class="accordion-body">Rural consumers: Low awareness (22% unaware) & major
+                                    barrier: availability (40%). Urban has high trust & purchase intention.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 rounded-4 bg-light-green" style="background:#dff0e8;">
+                        <i class="fas fa-gem text-success"></i> <strong>Conclusion:</strong> Awareness is high but
+                        price, trust, and availability limit consistent adoption. Strategic interventions needed.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h2 class="section-title">Strategic Recommendations</h2>
+                    <div class="list-group list-group-flush bg-transparent">
+                        <div class="list-group-item d-flex gap-3 border-0 bg-transparent"><i
+                                class="fas fa-tag fa-fw text-success fs-4"></i> <span><strong>Businesses:</strong>
+                                Reduce pricing via efficient production, avoid greenwashing, transparent
+                                eco-labels.</span></div>
+                        <div class="list-group-item d-flex gap-3 border-0 bg-transparent"><i
+                                class="fas fa-building fa-fw text-success fs-4"></i> <span><strong>Government:</strong>
+                                Subsidies for green products, rural awareness campaigns, stricter greenwashing
+                                laws.</span></div>
+                        <div class="list-group-item d-flex gap-3 border-0 bg-transparent"><i
+                                class="fas fa-user-graduate fa-fw text-success fs-4"></i>
+                            <span><strong>Education:</strong> Include sustainability modules, leverage digital literacy
+                                to boost awareness.</span>
+                        </div>
+                        <div class="list-group-item d-flex gap-3 border-0 bg-transparent"><i
+                                class="fas fa-chart-line fa-fw text-success fs-4"></i> <span><strong>Marketing:</strong>
+                                Use influencer campaigns & certification seals to increase trust.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Survey Section using jQuery (popup / alert simulation) -->
+    <section id="survey" class="container py-5 my-3">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                    <div class="card-header bg-success text-white py-3">
+                        <h3 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Consumer Pulse Survey (Interactive)
+                        </h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="interactiveSurvey">
+                            <div class="mb-3"><label class="form-label fw-bold">1. Are you aware of sustainable
+                                    products?</label>
+                                <select class="form-select" id="q1">
+                                    <option value="">Select</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                            <div class="mb-3"><label class="form-label fw-bold">2. How often do you purchase sustainable
+                                    products?</label>
+                                <select class="form-select" id="q2">
+                                    <option value="">Select</option>
+                                    <option value="Frequently">Frequently</option>
+                                    <option value="Occasionally">Occasionally</option>
+                                    <option value="Rarely">Rarely</option>
+                                    <option value="Never">Never</option>
+                                </select>
+                            </div>
+                            <div class="mb-3"><label class="form-label fw-bold">3. Biggest barrier for you?</label>
+                                <select class="form-select" id="q3">
+                                    <option value="">Select</option>
+                                    <option value="High Price">High Price</option>
+                                    <option value="Lack of Awareness">Lack of Awareness</option>
+                                    <option value="Limited Availability">Limited Availability</option>
+                                    <option value="Lack of Trust">Lack of Trust</option>
+                                </select>
+                            </div>
+                            <div class="mb-3"><label class="form-label fw-bold">4. Do you trust companies'
+                                    sustainability claims?</label>
+                                <select class="form-select" id="q4">
+                                    <option value="">Select</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                    <option value="Sometimes">Sometimes</option>
+                                </select>
+                            </div>
+                            <button type="button" id="submitSurveyBtn" class="btn btn-leaf w-100"><i
+                                    class="fas fa-paper-plane"></i> Submit & See Impact</button>
+                        </form>
+                        <div id="surveyResult" class="mt-4 alert d-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bibliography / Footer -->
+    <footer class="footer pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5">
+                    <h4 class="text-white"><i class="fas fa-seedling"></i> EcoAdopt Research</h4>
+                    <p class="small">Project Report: Analyzing Barriers Affecting Consumer Adoption of Sustainable
+                        Products. MBA 2025-26. Sample: 100 respondents across India.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white">Key References</h5>
+                    <ul class="list-unstyled small">
+                        <li>Kotler - Marketing Management</li>
+                        <li>Govt. Sustainability Reports</li>
+                        <li>Journal of Green Marketing</li>
+                        <li>Environmental Protection Studies</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">Acknowlegement</h5>
+                    <p class="small">Thanks to all survey participants, project guide, and academic institution for
+                        supporting sustainable consumption research.</p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center small">© 2026 Sustainable Product Adoption Project | All data based on primary
+                research</div>
+        </div>
+    </footer>
+
+    <script>
+        // Chart initializations
+        const ctxBarrier = document.getElementById('barriersChart').getContext('2d');
+        new Chart(ctxBarrier, {
+            type: 'bar', data: { labels: ['High Price', 'Limited Availability', 'Lack of Awareness', 'Lack of Trust'], datasets: [{ label: 'Percentage (%)', data: [35, 25, 20, 20], backgroundColor: ['#2c6e49', '#4c9a6c', '#8fc0a9', '#c0e0d0'], borderRadius: 10 }] },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' } } }
+        });
+        // Awareness Pie
+        new Chart(document.getElementById('awarenessPie'), { type: 'pie', data: { labels: ['Aware (78%)', 'Not Aware (22%)'], datasets: [{ data: [78, 22], backgroundColor: ['#2c6e49', '#e9c46a'] }] } });
+        // Factors influencing purchase
+        new Chart(document.getElementById('factorsBar'), { type: 'bar', data: { labels: ['Price', 'Quality', 'Brand Trust', 'Availability'], datasets: [{ label: '% influence', data: [40, 25, 20, 15], backgroundColor: '#f4a261' }] } });
+        // Group comparison: Purchase Intention (0-100 scale)
+        new Chart(document.getElementById('groupChart'), { type: 'radar', data: { labels: ['Students', 'Urban Consumers', 'Rural Consumers', 'Working Professionals'], datasets: [{ label: 'Purchase Intention (%)', data: [65, 88, 32, 85], borderColor: '#2c6e49', backgroundColor: 'rgba(44,110,73,0.2)', fill: true }, { label: 'Awareness Level', data: [78, 90, 40, 88], borderColor: '#f4a261', backgroundColor: 'rgba(244,162,97,0.1)' }] }, options: { responsive: true, scales: { r: { min: 0, max: 100, ticks: { stepSize: 20 } } } } });
+
+        // Animated counters
+        function animateCounters() {
+            $('.counter-number').each(function () {
+                let $this = $(this);
+                let target = $this.data('count');
+                if (!target) return;
+                let isPercent = target.toString().includes('%');
+                let numeric = parseFloat(target);
+                if (isNaN(numeric)) return;
+                let suffix = isPercent ? '%' : '';
+                $({ count: 0 }).animate({ count: numeric }, {
+                    duration: 1200,
+                    easing: 'swing',
+                    step: function () {
+                        let val = Math.ceil(this.count);
+                        $this.text(val + suffix);
+                    },
+                    complete: function () { $this.text(numeric + suffix); }
+                });
+            });
+        }
+        $(window).on('scroll', function () {
+            let scrolled = $(window).scrollTop() + $(window).height() - 200;
+            $('.counter-number').each(function () { if (!$(this).data('animated') && $(this).offset().top < scrolled) { $(this).data('animated', true); animateCounters(); } });
+        });
+        if ($(window).scrollTop() + $(window).height() > $('.counter-number').first().offset().top) animateCounters();
+
+        // Survey jQuery simulation dynamic results
+        $('#submitSurveyBtn').click(function () {
+            let q1 = $('#q1').val(), q2 = $('#q2').val(), q3 = $('#q3').val(), q4 = $('#q4').val();
+            if (!q1 || !q2 || !q3 || !q4) { $('#surveyResult').removeClass('d-none').addClass('alert-warning').html('<i class="fas fa-exclamation-circle"></i> Please answer all questions.'); return; }
+            let matchInsight = "";
+            if (q3 === "High Price") matchInsight = "You identified price as the main barrier — consistent with 35% of survey respondents!";
+            else if (q3 === "Limited Availability") matchInsight = "Limited availability echoes our finding that 58% find sustainable products not easily accessible.";
+            else if (q3 === "Lack of Trust") matchInsight = "Trust gap is real! 45% of consumers distrust green claims. Transparency is key.";
+            else matchInsight = "Awareness campaigns can help bridge the adoption gap.";
+            let outcome = `✅ Thanks! You are ${q1 === "Yes" ? "aware" : "now more aware"} of sustainable goods. You purchase ${q2?.toLowerCase()}. ${matchInsight} ${q4 !== "Yes" ? "Your doubt about claims reflects the study's trust deficit." : "Great that you trust brands — but verify certifications!"}`;
+            $('#surveyResult').removeClass('d-none alert-warning').addClass('alert-success').html(`<i class="fas fa-chart-line"></i> ${outcome}`);
+        });
+
+        // add smooth scroll
+        $('a[href^="#"]').on('click', function (e) { let target = $(this.getAttribute('href')); if (target.length) { e.preventDefault(); $('html, body').stop().animate({ scrollTop: target.offset().top - 70 }, 600); } });
+        // dynamic year
+        $('.footer .small').first().prepend('© 2026 ');
+    </script>
+</body>
+
+</html>
